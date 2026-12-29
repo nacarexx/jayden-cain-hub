@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NacareX — Jayden Cain Tape Lab</title>
+  <style>
+    :root {
+      --bg: #07080d;
+      --panel: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #f3f5f8;
+      --muted: #a6b0c3;
+      --chrome: linear-gradient(135deg, #ffffff 0%, #aeb7c8 26%, #eef4ff 52%, #6d778d 78%, #dce4f2 100%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(185, 205, 255, 0.16), transparent 40%),
+        radial-gradient(circle at 80% 25%, rgba(120, 145, 200, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 72px; }
+    header {
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+    }
+    .eyebrow { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    h1 {
+      margin: 8px 0 6px;
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1;
+      background: var(--chrome);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .sub { color: var(--muted); max-width: 62ch; line-height: 1.55; margin: 0 0 18px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    button.chip {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.chip.active {
+      background: var(--chrome);
+      color: #090b10;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    section { margin-top: 28px; }
+    h2 { font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+    .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .card {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .era-tag { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .card h3 { margin: 6px 0 6px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+    .track-meta { margin-top: 10px; font-size: 12px; color: var(--text); opacity: 0.85; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">NacareX Hub · Florence, KY · 2015–2026</div>
+      <h1>Jayden Cain</h1>
+      <p class="sub">
+        Late-90s / 2000s R&amp;B and tape-bounced audio under the NacareX umbrella.
+        Ear-first instincts from elementary choir and a year of trumpet—no formal studio syllabus,
+        just years of messing around and letting the splices melt into warmth.
+      </p>
+      <div class="filters" role="tablist" aria-label="Era filters">
+        <button class="chip active" data-era="all">All Eras</button>
+        <button class="chip" data-era="jc">Jayden Cain (Tape R&amp;B)</button>
+        <button class="chip" data-era="ncx">NacareX (Lab / Splice)</button>
+        <button class="chip" data-era="kk">Kavon Kut (2019–2024)</button>
+        <button class="chip" data-era="rlw">Relow (2015–)</button>
+      </div>
+    </header>
+
+    <section>
+      <h2>Granular Timeline</h2>
+      <div class="timeline">
+        <article class="card">
+          <div class="era-tag">2015– · Archive</div>
+          <h3>Relow</h3>
+          <p>Library PC origins, The Wub Machine, and early Soundtrap experiments.</p>
+        </article>
+        <article class="card">
+          <div class="era-tag">2019–2024 · Catalog</div>
+          <h3>Kavon Kut</h3>
+          <p>Core DAW years messing around in Audacity and FL Studio.</p>
+        </article>
+        <article class="card">
+          <div class="era-tag">Umbrella · Lab</div>
+          <h3>NacareX</h3>
+          <p>CRISPR/splice phase—automation, cold textures, and the main hub link.</p>
+        </article>
+        <article class="card">
+          <div class="era-tag">Current · Tape Lab</div>
+          <h3>Jayden Cain</h3>
+          <p>Tape-bounced R&amp;B sketches (Suno/Treblo passes) chased for warmth and pocket.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tape Lab &amp; Archive Shelf</h2>
+      <div class="grid" id="shelf">
+        <article class="card" data-era="jc">
+          <div class="era-tag">Jayden Cain · R&amp;B</div>
+          <h3>Tape Bounce 01 (Chrome Pocket)</h3>
+          <p>Late-night vocal cadence bounced through deck saturation with room left to breathe.</p>
+          <div class="track-meta">Stage: TB · Status: Keeper</div>
+        </article>
+        <article class="card" data-era="ncx">
+          <div class="era-tag">NacareX · Lab</div>
+          <h3>CRISPR Stem Splicer</h3>
+          <p>High-contrast automation study before the mix cooled down into R&amp;B.</p>
+          <div class="track-meta">Stage: CH · Status: Archive</div>
+        </article>
+        <article class="card" data-era="kk">
+          <div class="era-tag">Kavon Kut · 2019–2024</div>
+          <h3>FL / Audacity Era Vault</h3>
+          <p>Selected cuts from the five-year core catalog—cleaned of outside collab baggage.</p>
+          <div class="track-meta">Stage: FIN · Status: Vaulted</div>
+        </article>
+        <article class="card" data-era="rlw">
+          <div class="era-tag">Relow · 2015</div>
+          <h3>Library Terminal Sketch</h3>
+          <p>Where auto-remixing and ear-first bouncing first clicked.</p>
+          <div class="track-meta">Stage: SK · Status: Origin</div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const chips = document.querySelectorAll('.chip');
+    const items = document.querySelectorAll('#shelf .card');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const era = chip.dataset.era;
+        chips.forEach((c) => c.classList.toggle('active', c === chip));
+        items.forEach((card) => {
+          const show = era === 'all' || card.dataset.era === era;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
